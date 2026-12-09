@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BikeCare – Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body data-page="dashboard">
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/" class="brand">
+                <span class="brand-badge">BC</span>
+                <span>BikeCare</span>
+            </a>
+            <div class="nav-links">
+                <a href="/" class="nav-link active">Dashboard</a>
+                <a href="/bikes" class="nav-link">My Bikes</a>
+                <a href="/maintenance" class="nav-link">Maintenance History</a>
+                <a href="/bikes?action=add" class="nav-link">+ Add Motorcycle</a>
+                <a href="/maintenance?action=add" class="nav-link nav-cta">+ Add Service</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <div class="page-title">
+                <h1>Maintenance Dashboard</h1>
+                <p>Overview of your motorcycles, service schedules, and maintenance spending.</p>
+            </div>
+            <div class="actions-cell">
+                <button id="seed-btn" class="btn btn-secondary" style="display: none;">Load Sample Data</button>
+                <a href="/bikes" class="btn btn-secondary">Manage Bikes</a>
+                <a href="/maintenance?action=add" class="btn btn-primary">+ Log Service</a>
+            </div>
+        </div>
+
+        <div id="alert-box" class="alert" role="alert"></div>
+
+        <!-- Summary KPI Cards -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Motorcycles</div>
+                <div class="stat-value" id="stat-bikes">-</div>
+                <div class="stat-sub">Registered in garage</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Maintenance Records</div>
+                <div class="stat-value" id="stat-records">-</div>
+                <div class="stat-sub">Logged service entries</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Expenses</div>
+                <div class="stat-value" id="stat-expenses">-</div>
+                <div class="stat-sub">Cumulative service spend</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Upcoming Services</div>
+                <div class="stat-value" id="stat-upcoming">-</div>
+                <div class="stat-sub" id="stat-due-soon-note">Checking upcoming...</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Overdue Services</div>
+                <div class="stat-value" id="stat-overdue">-</div>
+                <div class="stat-sub" id="stat-overdue-note">Checking overdue...</div>
+            </div>
+        </section>
+
+        <!-- Reminders + Expense Breakdown -->
+        <section class="dashboard-grid">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Upcoming &amp; Overdue Service Reminders</h2>
+                    <a href="/maintenance?action=add" class="btn btn-sm btn-secondary">Schedule Service</a>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Motorcycle</th>
+                                <th>Service</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reminders-tbody">
+                            <tr><td colspan="4" class="muted">Loading reminders...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Expenses by Motorcycle</h2>
+                    <a href="/bikes" class="btn btn-sm btn-secondary">View Bikes</a>
+                </div>
+                <div id="bike-expenses-list" class="expense-list">
+                    <p class="muted">Loading expenses...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Maintenance History -->
+        <section class="panel">
+            <div class="panel-header">
+                <h2>Recent Maintenance Activity</h2>
+                <a href="/maintenance" class="btn btn-sm btn-secondary">View All History</a>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Motorcycle</th>
+                            <th>Service Type</th>
+                            <th>Odometer</th>
+                            <th>Cost</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recent-tbody">
+                        <tr><td colspan="6" class="muted">Loading recent activity...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
